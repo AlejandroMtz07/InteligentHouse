@@ -8,17 +8,20 @@ class Home extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 100,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.blueGrey,
         centerTitle: true,
         title: Text(
           'Inteligent greenhouse',
-          style: TextStyle(
-            color: Colors.black
-          ),
+          style: TextStyle(color: Colors.white),
         ),
-        actions: [
-          
-        ],
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Text in the center',style: TextStyle(color: Colors.white),)
+          ],
+        ),
       ),
     );
   }

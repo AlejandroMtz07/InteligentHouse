@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:uni_application/pages/home.dart';
 import 'package:uni_application/pages/login.dart';
 
 void main() {
@@ -13,7 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'Poppins'),
+      theme: ThemeData(fontFamily: 'Poppins', scaffoldBackgroundColor: Colors.blueGrey),
       home: const Login(),
     );
   }
