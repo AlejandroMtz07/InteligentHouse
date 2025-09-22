@@ -15,9 +15,9 @@ class Home extends StatelessWidget {
           style: TextStyle(color: Colors.white, fontSize: 25),
         ),
         leading: IconButton(
-          color: Colors.white,
+          color: Colors.black,
           onPressed: (){
-            Navigator.pushNamed(context, '/login');
+            Navigator.pushReplacementNamed(context, '/login');
           }, 
           icon: Icon(Icons.arrow_back)
         ),

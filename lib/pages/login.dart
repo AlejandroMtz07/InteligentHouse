@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:uni_application/pages/home.dart';
 
 class Login extends StatelessWidget {
   const Login({super.key});
@@ -7,30 +6,19 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blueGrey,
+        toolbarHeight: 100,
+        centerTitle: true,
+        title: Text('Welcome',style: TextStyle(fontSize: 30, color: Colors.white),),
+      ),
       body: Container(
         decoration: BoxDecoration(color: Colors.blueGrey),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                height: 50,
-                width: 320,
-                alignment: AlignmentGeometry.center,
-                margin: EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Colors.white,
-                ),
-                child: Text(
-                  'Login',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 20,
-                    letterSpacing: 5,
-                  ),
-                ),
-              ),
+              Title(),
               Container(
                 padding: EdgeInsets.all(20.0),
                 width: 320,
@@ -43,6 +31,34 @@ class Login extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class Title extends StatelessWidget {
+  const Title({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 50,
+      width: 320,
+      alignment: AlignmentGeometry.center,
+      margin: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: Colors.white,
+      ),
+      child: Text(
+        'Login',
+        style: TextStyle(
+          color: Colors.black,
+          fontSize: 20,
+          letterSpacing: 5,
         ),
       ),
     );
@@ -94,7 +110,7 @@ class _LoginFormState extends State<LoginForm> {
               return message;
             }
             //If the credentials are valid, redirect to the homepage
-            Navigator.pushNamed(
+            Navigator.pushReplacementNamed(
               context,
               '/home'
             );
