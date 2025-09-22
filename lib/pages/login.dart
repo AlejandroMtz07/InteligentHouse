@@ -10,15 +10,31 @@ class Login extends StatelessWidget {
       body: Container(
         decoration: BoxDecoration(color: Colors.blueGrey),
         child: Center(
-          child: Container(
-            padding: EdgeInsets.all(20.0),
-            width: 320,
-            height: 400,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: Colors.white,
-            ),
-            child: LoginForm(),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                height: 50,
+                width: 320,
+                alignment: AlignmentGeometry.center,
+                margin: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.white
+                ),
+                child: Text('Login',style: TextStyle(color: Colors.black,fontSize: 20,letterSpacing: 5)),
+              ),
+              Container(
+                padding: EdgeInsets.all(20.0),
+                width: 320,
+                height: 400,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.white,
+                ),
+                child: LoginForm(),
+              ),
+            ],
           ),
         ),
       ),
@@ -45,27 +61,7 @@ class _LoginFormState extends State<LoginForm> {
           inputField(title: 'Name', message: 'Must add your name'),
           inputField(title: 'Email', message: 'Email can\'t be empty'),
           Text('Dont have an account yet?', style: TextStyle(height: 4)),
-          ElevatedButton(
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Center(
-                      child: Text(
-                        'Login success',
-                        style: TextStyle(
-                          color: Colors.white
-                        ),
-                      ),
-                    ),
-                    padding: EdgeInsets.all(30),
-                    backgroundColor: Colors.lightGreen,
-                  ),
-                );
-              }
-            },
-            child: Text('Login'),
-          ),
+          SubmitButton(formKey: _formKey),
         ],
       ),
     );
@@ -86,11 +82,53 @@ class _LoginFormState extends State<LoginForm> {
               return message;
             }
             //If the credentials are valid, redirect to the homepage
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>const Home()));
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const Home()),
+            );
             return null;
           },
         ),
       ],
+    );
+  }
+}
+
+class SubmitButton extends StatelessWidget {
+  const SubmitButton({
+    super.key,
+    required GlobalKey<FormState> formKey,
+  }) : _formKey = formKey;
+
+  final GlobalKey<FormState> _formKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.grey,
+        padding: EdgeInsets.all(15),
+        shape: BeveledRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(10)
+        )
+      ),
+      onPressed: () {
+        if (_formKey.currentState!.validate()) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Center(
+                child: Text(
+                  'Login success',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+              padding: EdgeInsets.all(30),
+              backgroundColor: Colors.lightGreen,
+            ),
+          );
+        }
+      },
+      child: Text('Login',style: TextStyle(color: Colors.white, letterSpacing: 5),),
     );
   }
 }
