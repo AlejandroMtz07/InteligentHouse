@@ -20,9 +20,16 @@ class Login extends StatelessWidget {
                 margin: EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
-                  color: Colors.white
+                  color: Colors.white,
                 ),
-                child: Text('Login',style: TextStyle(color: Colors.black,fontSize: 20,letterSpacing: 5)),
+                child: Text(
+                  'Login',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    letterSpacing: 5,
+                  ),
+                ),
               ),
               Container(
                 padding: EdgeInsets.all(20.0),
@@ -60,7 +67,12 @@ class _LoginFormState extends State<LoginForm> {
         children: [
           inputField(title: 'Name', message: 'Must add your name'),
           inputField(title: 'Email', message: 'Email can\'t be empty'),
-          Text('Dont have an account yet?', style: TextStyle(height: 4)),
+          TextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, '/register');
+            },
+            child: Text('Dont have an account yet?'),
+          ),
           SubmitButton(formKey: _formKey),
         ],
       ),
@@ -82,9 +94,9 @@ class _LoginFormState extends State<LoginForm> {
               return message;
             }
             //If the credentials are valid, redirect to the homepage
-            Navigator.pushReplacement(
+            Navigator.pushNamed(
               context,
-              MaterialPageRoute(builder: (context) => const Home()),
+              '/home'
             );
             return null;
           },
@@ -95,10 +107,8 @@ class _LoginFormState extends State<LoginForm> {
 }
 
 class SubmitButton extends StatelessWidget {
-  const SubmitButton({
-    super.key,
-    required GlobalKey<FormState> formKey,
-  }) : _formKey = formKey;
+  const SubmitButton({super.key, required GlobalKey<FormState> formKey})
+    : _formKey = formKey;
 
   final GlobalKey<FormState> _formKey;
 
@@ -109,8 +119,8 @@ class SubmitButton extends StatelessWidget {
         backgroundColor: Colors.grey,
         padding: EdgeInsets.all(15),
         shape: BeveledRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(10)
-        )
+          borderRadius: BorderRadiusGeometry.circular(10),
+        ),
       ),
       onPressed: () {
         if (_formKey.currentState!.validate()) {
@@ -128,7 +138,10 @@ class SubmitButton extends StatelessWidget {
           );
         }
       },
-      child: Text('Login',style: TextStyle(color: Colors.white, letterSpacing: 5),),
+      child: Text(
+        'Login',
+        style: TextStyle(color: Colors.white, letterSpacing: 5),
+      ),
     );
   }
 }

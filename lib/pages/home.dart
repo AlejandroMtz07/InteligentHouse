@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:uni_application/pages/login.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -18,7 +17,7 @@ class Home extends StatelessWidget {
         leading: IconButton(
           color: Colors.white,
           onPressed: (){
-            Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const Login()));
+            Navigator.pushNamed(context, '/login');
           }, 
           icon: Icon(Icons.arrow_back)
         ),
