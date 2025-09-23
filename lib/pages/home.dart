@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uni_application/data/devices.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -11,7 +12,7 @@ class Home extends StatelessWidget {
         backgroundColor: Colors.blueGrey,
         centerTitle: true,
         title: Text(
-          'Inteligent greenhouse',
+          'Inteligent \n   greenhouse',
           style: TextStyle(color: Colors.white, fontSize: 25),
         ),
         leading: IconButton(
@@ -24,18 +25,21 @@ class Home extends StatelessWidget {
       ),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Colors.white
+              color: Colors.transparent,
+              constraints: BoxConstraints(
+                minHeight: 30,
+                minWidth: 200,
               ),
-              width: 100,
-              height: 100,
-              alignment: AlignmentGeometry.center,
-              child: Text('Data'),
-            ),
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/devices');
+                }, 
+                child: Text('Devices')
+              ),
+            )
           ],
         ),
       ),

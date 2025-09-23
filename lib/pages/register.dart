@@ -107,11 +107,6 @@ class _LoginFormState extends State<LoginForm> {
             if (value?.trim() == null || value!.trim().isEmpty) {
               return message;
             }
-            //If the credentials are valid, redirect to the homepage
-            Navigator.pushNamed(
-              context,
-              '/login'
-            );
             return null;
           },
         ),
@@ -138,6 +133,7 @@ class SubmitButton extends StatelessWidget {
       ),
       onPressed: () {
         if (_formKey.currentState!.validate()) {
+          Navigator.pushNamed(context, '/login');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Center(

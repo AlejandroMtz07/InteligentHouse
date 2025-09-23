@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uni_application/data/devices.dart';
 import 'package:uni_application/pages/home.dart';
 import 'package:uni_application/pages/login.dart';
 import 'package:uni_application/pages/register.dart';
@@ -18,7 +19,8 @@ class MyApp extends StatelessWidget {
       routes: {
         '/register': (context) => const Register(),
         '/login': (context) => const Login(),
-        '/home': (context) => const Home()
+        '/home': (context) => const Home(),
+        '/devices': (context) => const BluetoothDevicesPage()
       },
       home: Login()
     );
