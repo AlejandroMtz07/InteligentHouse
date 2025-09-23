@@ -21,9 +21,13 @@ class _HomeState extends State<Home> {
     if (connection != null && connection!.isConnected) {
       connection!.output.add(Uint8List.fromList(data.codeUnits));
       await connection!.output.allSent;
-      if(!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text("Enviado: $data")));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: Duration(milliseconds: 70),
+          content: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}"),
+        ),
+      );
     }
   }
 
@@ -52,14 +56,19 @@ class _HomeState extends State<Home> {
           connection = conn;
           isConnecting = false;
         });
-        if(!mounted) return;
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Conectado a ${result.name}')));
+          SnackBar(
+            duration: Duration(seconds: 2),
+            content: Text('Conectado a ${result.name}'),
+          ),
+        );
       } catch (e) {
         setState(() => isConnecting = false);
-        if(!mounted)return;
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Error al conectar')));
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error al conectar')));
       }
     }
   }
@@ -81,8 +90,14 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ElevatedButton(
+              style: ButtonStyle(
+                backgroundColor: WidgetStatePropertyAll(Colors.white),
+              ),
               onPressed: selectDevice,
-              child: const Text('Seleccionar dispositivo'),
+              child: const Text(
+                'Seleccionar dispositivo',
+                style: TextStyle(color: Colors.black),
+              ),
             ),
             const SizedBox(height: 20),
             // Mostrar card solo si hay dispositivo conectado
@@ -97,22 +112,52 @@ class _HomeState extends State<Home> {
                       Text(
                         connectedDevice!.name ?? "Dispositivo sin nombre",
                         style: const TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold),
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        decoration:
-                            const InputDecoration(labelText: "Mensaje"),
-                        onSubmitted: sendData,
+                      const SizedBox(width: 300, height: 20),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 30,
+                        children: [
+                          ElevatedButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStatePropertyAll(
+                                Colors.white,
+                              ),
+                            ),
+                            onPressed: () => sendData('1'),
+                            child: Text(
+                              'Turn on',
+                              style: TextStyle(color: Colors.black),
+                            ),
+                          ),
+                          ElevatedButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStatePropertyAll(
+                                Colors.black,
+                              ),
+                            ),
+                            onPressed: () => sendData('0'),
+                            child: Text(
+                              'Turn off',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(width: 300, height: 20),
                       ElevatedButton(
                         onPressed: disconnect,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey,
+                          backgroundColor: Colors.red,
                         ),
-                        child: const Text("Desconectar",style: TextStyle(color: Colors.white),),
-                      )
+                        child: const Text(
+                          "Disconnect",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
                     ],
                   ),
                 ),

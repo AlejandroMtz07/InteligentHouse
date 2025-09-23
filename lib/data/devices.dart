@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -51,29 +51,6 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
     setState(() {
       devices = bondedDevices;
     });
-  }
-
-  Future<void> _connectToDevice(BluetoothDevice device) async {
-    try {
-      setState(() => isConnecting = true);
-      connection = await BluetoothConnection.toAddress(device.address);
-      setState(() => isConnecting = false);
-
-      if(!mounted) return;
-      ScaffoldMessenger.of(context,)
-        .showSnackBar(SnackBar(content: Text('Conectado a ${device.name}')));
-
-      // Escuchar datos entrantes
-      connection!.input?.listen((Uint8List data) {
-        //If we need to read data from the hc05, use this
-        //String received = String.fromCharCodes(data);
-      });
-    } catch (e) {
-      setState(() => isConnecting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Error al conectar')));
-    }
   }
 
   @override
