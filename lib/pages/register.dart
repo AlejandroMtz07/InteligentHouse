@@ -12,23 +12,25 @@ class Register extends StatelessWidget {
       ),
       body: Container(
         decoration: BoxDecoration(color: Colors.blueGrey),
-        child: Center(
-          child: Column(
-            children: [
-              Title(),
-              Container(
-                padding: EdgeInsets.all(20.0),
-                constraints: BoxConstraints(
-                  minHeight: 500.0,
-                  maxWidth: 370.0
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Colors.white,
-                ),
-                child: LoginForm(),
-              )
-            ],
+        child: SingleChildScrollView(
+          child: Center(
+            child: Column(
+              children: [
+                Title(),
+                Container(
+                  padding: EdgeInsets.all(20.0),
+                  constraints: BoxConstraints(
+                    minHeight: 500.0,
+                    maxWidth: 320.0
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    color: Colors.white,
+                  ),
+                  child: LoginForm(),
+                )
+              ],
+            ),
           ),
         ),
       ),
@@ -78,7 +80,7 @@ class _LoginFormState extends State<LoginForm> {
     return Form(
       key: _formKey,
       child: Column(
-        spacing: 10,
+        spacing: 5,
         children: [
           inputField(title: 'Name', message: 'Must add your name'),
           inputField(title: 'Lastname', message: 'Must add your lastname'),
@@ -94,7 +96,7 @@ class _LoginFormState extends State<LoginForm> {
   Column inputField({required title, required message}) {
     return Column(
       children: [
-        Text(title, style: TextStyle(height: 4, fontSize: 15)),
+        Text(title, style: TextStyle(height: 4, fontSize: 10)),
         TextFormField(
           decoration: InputDecoration(
             filled: true,

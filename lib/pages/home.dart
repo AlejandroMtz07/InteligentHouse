@@ -16,17 +16,26 @@ class Home extends StatelessWidget {
         ),
         leading: IconButton(
           color: Colors.black,
-          onPressed: (){
+          onPressed: () {
             Navigator.pushReplacementNamed(context, '/login');
-          }, 
-          icon: Icon(Icons.arrow_back)
+          },
+          icon: Icon(Icons.arrow_back),
         ),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Text in the center', style: TextStyle(color: Colors.white)),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: Colors.white
+              ),
+              width: 100,
+              height: 100,
+              alignment: AlignmentGeometry.center,
+              child: Text('Data'),
+            ),
           ],
         ),
       ),
