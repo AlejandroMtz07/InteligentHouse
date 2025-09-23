@@ -122,7 +122,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
                     ),
                     onPressed: isConnecting
                         ? null
-                        : () => _connectToDevice(device),
+                        : () => Navigator.pop(context, device),
                     child: const Text("Connect",style: TextStyle(color: Colors.white),),
                   ),
                 );
