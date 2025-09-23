@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:uni_application/data/devices.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});

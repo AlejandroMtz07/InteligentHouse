@@ -81,7 +81,6 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
     if (!hasPermission) {
       return const Scaffold(body: Center(child: Text("Waiting for permises...")));
     }
-
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 100,
