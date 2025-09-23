@@ -28,17 +28,24 @@ class Home extends StatelessWidget {
           children: [
             Container(
               color: Colors.transparent,
-              constraints: BoxConstraints(
-                minHeight: 30,
-                minWidth: 200,
-              ),
+              constraints: BoxConstraints(minHeight: 30, minWidth: 200),
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.grey,
+                  padding: EdgeInsets.all(15),
+                  shape: BeveledRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(10),
+                  ),
+                ),
                 onPressed: () {
                   Navigator.pushNamed(context, '/devices');
-                }, 
-                child: Text('Devices',style: TextStyle(fontSize: 20, letterSpacing: 5),)
+                },
+                child: Text(
+                  'Devices',
+                  style: TextStyle(fontSize: 20, letterSpacing: 5, color: Colors.white),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

@@ -113,6 +113,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
                   title: Text(device.name ?? "Nameless device",style: TextStyle(color: Colors.white),),
                   trailing: ElevatedButton(
                     style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.all(Colors.grey),
                       shape: WidgetStateProperty.all(
                         BeveledRectangleBorder(
                           borderRadius: BorderRadiusGeometry.circular(10)
@@ -122,7 +123,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
                     onPressed: isConnecting
                         ? null
                         : () => _connectToDevice(device),
-                    child: const Text("Connect"),
+                    child: const Text("Connect",style: TextStyle(color: Colors.white),),
                   ),
                 );
               },
