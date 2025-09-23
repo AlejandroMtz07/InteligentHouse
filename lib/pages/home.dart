@@ -24,7 +24,7 @@ class Home extends StatelessWidget {
       ),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
               color: Colors.transparent,
@@ -36,7 +36,7 @@ class Home extends StatelessWidget {
                 onPressed: () {
                   Navigator.pushNamed(context, '/devices');
                 }, 
-                child: Text('Devices')
+                child: Text('Devices',style: TextStyle(fontSize: 20, letterSpacing: 5),)
               ),
             )
           ],

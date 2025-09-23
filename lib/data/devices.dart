@@ -90,7 +90,21 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
         title: const Text("Bluetooth devices",style: TextStyle(color: Colors.white),)
       ),
       body: devices.isEmpty
-          ? const Center(child: Text("There's no devices paired"))
+          ? Center(
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.rectangle,
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10)
+                ),
+                alignment: Alignment.center,
+                constraints: BoxConstraints(
+                  maxHeight: 40,
+                  maxWidth: 300
+                ),
+                child: Text('Theres no devices paired'),
+              )
+            )
           : ListView.builder(
               itemCount: devices.length,
               itemBuilder: (context, index) {
