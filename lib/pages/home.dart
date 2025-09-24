@@ -48,6 +48,7 @@ class _HomeState extends State<Home> {
   // Función para navegar a dispositivos y seleccionar uno
   void selectDevice() async {
     disconnect();
+    disconnect();
     final result = await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const BluetoothDevicesPage()),
@@ -114,7 +115,7 @@ class _HomeState extends State<Home> {
             // Mostrar card solo si hay dispositivo conectado
             if (connectedDevice != null)
               Card(
-                elevation: 10,
+                elevation: 15,
                 color: Colors.white,
                 shadowColor: Colors.black,
                 margin: const EdgeInsets.all(16),
@@ -135,8 +136,10 @@ class _HomeState extends State<Home> {
                           ),
                           Switch(
                             value: isSwitched, 
-                            activeThumbColor: Colors.green,
-                            inactiveThumbColor: Colors.grey,
+                            activeThumbColor: Colors.amber,
+                            inactiveThumbColor: Colors.white,
+                            activeTrackColor: Colors.green,
+                            inactiveTrackColor: Colors.black,
                             onChanged:(bool value) {
                               setState(() {
                                 isSwitched = value;
@@ -149,7 +152,10 @@ class _HomeState extends State<Home> {
                       ),
                       const SizedBox(width: 300, height: 20),
                       ElevatedButton(
-                        onPressed: disconnect,
+                        onPressed: (){
+                          disconnect();
+                          disconnect();
+                        },
                         style: ElevatedButton.styleFrom(
                           elevation: 5,
                           shape: RoundedRectangleBorder(

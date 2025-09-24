@@ -7,31 +7,34 @@ class Login extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blueGrey,
+        backgroundColor: Colors.white,
         toolbarHeight: 100,
         centerTitle: true,
         title: Text(
           'Welcome',
-          style: TextStyle(fontSize: 30, color: Colors.white),
+          style: TextStyle(fontSize: 30, color: Colors.black),
         ),
       ),
       body: Container(
-        decoration: BoxDecoration(color: Colors.blueGrey),
+        decoration: BoxDecoration(color: Colors.white),
         child: Center(
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Title(),
-                Container(
-                  padding: EdgeInsets.all(20.0),
-                  width: 320,
-                  height: 400,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.white,
+                Card(
+                  elevation: 10,
+                  child: Container(
+                    padding: EdgeInsets.all(20.0),
+                    width: 320,
+                    height: 400,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.white,
+                    ),
+                    child: LoginForm(),
                   ),
-                  child: LoginForm(),
                 ),
               ],
             ),
@@ -101,7 +104,7 @@ class _LoginFormState extends State<LoginForm> {
         TextFormField(
           decoration: InputDecoration(
             filled: true,
-            fillColor: const Color.fromARGB(255, 199, 199, 199),
+            fillColor: const Color.fromARGB(255, 204, 204, 204),
           ),
           textAlign: TextAlign.center,
           validator: (value) {
@@ -128,11 +131,11 @@ class SubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.grey,
+        iconSize: 20,
+        backgroundColor: Colors.white,
         padding: EdgeInsets.all(15),
-        shape: BeveledRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(10),
-        ),
+        elevation: 10,
+        shape: CircleBorder(),
       ),
       onPressed: () {
         if (_formKey.currentState!.validate()) {
@@ -150,9 +153,9 @@ class SubmitButton extends StatelessWidget {
           );
         }
       },
-      child: Text(
-        'Login',
-        style: TextStyle(color: Colors.white, letterSpacing: 5),
+      child: Icon(
+        Icons.arrow_forward,
+        fontWeight: FontWeight.bold,
       ),
     );
   }
