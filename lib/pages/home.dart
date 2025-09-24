@@ -16,6 +16,7 @@ class _HomeState extends State<Home> {
   BluetoothConnection? connection;
   bool isConnecting = false;
   bool isTurnedOn = false;
+  bool isSwitched = false;
 
   // Función para enviar datos al HC-05
   void sendData(String data) async {
@@ -121,56 +122,29 @@ class _HomeState extends State<Home> {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Text(
-                        connectedDevice!.name ?? "Dispositivo sin nombre",
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 300, height: 20),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 30,
+                        spacing: 40,
                         children: [
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadiusGeometry.circular(10)
-                              ),
-                              backgroundColor: ((isTurnedOn) ? Colors.green : Colors.white),
-                            ),
-                            onPressed: () => {
-                              setState(() {
-                                isTurnedOn = true;
-                              }),
-                              sendData('1')
-                            },
-                            child: Text(
-                              'Turn on',
-                              style: TextStyle(color: (isTurnedOn)?Colors.white:Colors.black),
+                          Text(
+                            connectedDevice!.name ?? "Dispositivo sin nombre",
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadiusGeometry.circular(10)
-                              ),
-                              backgroundColor: (isTurnedOn == false) ? Colors.green : Colors.white,
-                            ),
-                            onPressed: () => {
+                          Switch(
+                            value: isSwitched, 
+                            activeThumbColor: Colors.green,
+                            inactiveThumbColor: Colors.grey,
+                            onChanged:(bool value) {
                               setState(() {
-                                isTurnedOn = false;
-                              }),
-                              sendData('0')
-                            },
-                            child: Text(
-                              'Turn off',
-                              style: TextStyle(color: (isTurnedOn)?Colors.black:Colors.white),
-                            ),
-                          ),
+                                isSwitched = value;
+                                isTurnedOn = !isTurnedOn;
+                              });
+                              (isTurnedOn == false)? sendData('0'):sendData('1');
+                            }, 
+                          )
                         ],
                       ),
                       const SizedBox(width: 300, height: 20),
