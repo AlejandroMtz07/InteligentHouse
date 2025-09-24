@@ -83,6 +83,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
               )
             )
           : ListView.builder(
+            padding: EdgeInsets.all(10),
               itemCount: devices.length,
               itemBuilder: (context, index) {
                 final device = devices[index];
