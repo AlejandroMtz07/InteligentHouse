@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uni_application/data/devices.dart';
 
 class Home extends StatefulWidget {
@@ -110,6 +111,13 @@ class _HomeState extends State<Home> {
                 'Seleccionar dispositivo',
                 style: TextStyle(color: Colors.black),
               ),
+            ),
+            ElevatedButton(
+              onPressed: () async{
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.setBool('onboarding_completed', false);
+              }, 
+              child: const Text('Reiniciar wizard'),
             ),
             const SizedBox(height: 20),
             // Mostrar card solo si hay dispositivo conectado
