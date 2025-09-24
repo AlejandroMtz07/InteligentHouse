@@ -15,6 +15,7 @@ class _HomeState extends State<Home> {
   BluetoothDevice? connectedDevice;
   BluetoothConnection? connection;
   bool isConnecting = false;
+  bool isTurnedOn = false;
 
   // Función para enviar datos al HC-05
   void sendData(String data) async {
@@ -24,8 +25,11 @@ class _HomeState extends State<Home> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          duration: Duration(milliseconds: 70),
-          content: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}"),
+          duration: Duration(milliseconds: 110),
+          content: Center(
+            child: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}")
+          ),
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
@@ -42,6 +46,7 @@ class _HomeState extends State<Home> {
 
   // Función para navegar a dispositivos y seleccionar uno
   void selectDevice() async {
+    disconnect();
     final result = await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const BluetoothDevicesPage()),
@@ -59,6 +64,7 @@ class _HomeState extends State<Home> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
+            behavior: SnackBarBehavior.floating,
             duration: Duration(seconds: 2),
             content: Text('Conectado a ${result.name}'),
           ),
@@ -78,11 +84,11 @@ class _HomeState extends State<Home> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 100,
-        backgroundColor: Colors.blueGrey,
+        backgroundColor: Colors.white,
         centerTitle: true,
         title: const Text(
-          'Intelligent \n Greenhouse',
-          style: TextStyle(color: Colors.white, fontSize: 25),
+          'Intelligent\n   House',
+          style: TextStyle(color: Colors.black, fontSize: 25),
         ),
       ),
       body: Center(
@@ -90,8 +96,12 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ElevatedButton(
-              style: ButtonStyle(
-                backgroundColor: WidgetStatePropertyAll(Colors.white),
+              style: ElevatedButton.styleFrom(
+                elevation: 10,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(10)
+                ),
+                backgroundColor: Colors.white,
               ),
               onPressed: selectDevice,
               child: const Text(
@@ -103,7 +113,9 @@ class _HomeState extends State<Home> {
             // Mostrar card solo si hay dispositivo conectado
             if (connectedDevice != null)
               Card(
+                elevation: 10,
                 color: Colors.white,
+                shadowColor: Colors.black,
                 margin: const EdgeInsets.all(16),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -122,27 +134,41 @@ class _HomeState extends State<Home> {
                         spacing: 30,
                         children: [
                           ElevatedButton(
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStatePropertyAll(
-                                Colors.white,
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(10)
                               ),
+                              backgroundColor: ((isTurnedOn) ? Colors.green : Colors.white),
                             ),
-                            onPressed: () => sendData('1'),
+                            onPressed: () => {
+                              setState(() {
+                                isTurnedOn = true;
+                              }),
+                              sendData('1')
+                            },
                             child: Text(
                               'Turn on',
-                              style: TextStyle(color: Colors.black),
+                              style: TextStyle(color: (isTurnedOn)?Colors.white:Colors.black),
                             ),
                           ),
                           ElevatedButton(
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStatePropertyAll(
-                                Colors.black,
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(10)
                               ),
+                              backgroundColor: (isTurnedOn == false) ? Colors.green : Colors.white,
                             ),
-                            onPressed: () => sendData('0'),
+                            onPressed: () => {
+                              setState(() {
+                                isTurnedOn = false;
+                              }),
+                              sendData('0')
+                            },
                             child: Text(
                               'Turn off',
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(color: (isTurnedOn)?Colors.black:Colors.white),
                             ),
                           ),
                         ],
@@ -151,6 +177,10 @@ class _HomeState extends State<Home> {
                       ElevatedButton(
                         onPressed: disconnect,
                         style: ElevatedButton.styleFrom(
+                          elevation: 5,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(10)
+                          ),
                           backgroundColor: Colors.red,
                         ),
                         child: const Text(

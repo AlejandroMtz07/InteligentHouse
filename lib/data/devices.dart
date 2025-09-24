@@ -62,16 +62,16 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
       appBar: AppBar(
         toolbarHeight: 100,
         centerTitle: true,
-        backgroundColor: Colors.blueGrey,
-        iconTheme: IconThemeData(color: Colors.white),
-        title: const Text("Bluetooth devices",style: TextStyle(color: Colors.white),)
+        backgroundColor: Colors.white,
+        iconTheme: IconThemeData(color: Colors.black),
+        title: const Text("Bluetooth devices",style: TextStyle(color: Colors.black),)
       ),
       body: devices.isEmpty
           ? Center(
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.rectangle,
-                  color: Colors.white,
+                  color: Colors.black,
                   borderRadius: BorderRadius.circular(10)
                 ),
                 alignment: Alignment.center,
@@ -87,12 +87,12 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
               itemBuilder: (context, index) {
                 final device = devices[index];
                 return ListTile(
-                  title: Text(device.name ?? "Nameless device",style: TextStyle(color: Colors.white),),
+                  title: Text(device.name ?? "Nameless device",style: TextStyle(color: Colors.black),),
                   trailing: ElevatedButton(
                     style: ButtonStyle(
                       backgroundColor: WidgetStateProperty.all(Colors.grey),
                       shape: WidgetStateProperty.all(
-                        BeveledRectangleBorder(
+                        RoundedRectangleBorder(
                           borderRadius: BorderRadiusGeometry.circular(10)
                         )
                       )

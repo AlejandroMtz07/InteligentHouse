@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'Poppins', scaffoldBackgroundColor: Colors.blueGrey),
+      theme: ThemeData(fontFamily: 'Poppins', scaffoldBackgroundColor: Colors.white),
       routes: {
         '/register': (context) => const Register(),
         '/login': (context) => const Login(),
