@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class _HomeState extends State<Home> {
         SnackBar(
           duration: Duration(milliseconds: 110),
           content: Center(
-            child: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}")
+            child: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}"),
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -138,40 +139,43 @@ class _HomeState extends State<Home> {
                           Column(
                             children: [
                               Text(
-                                connectedDevice!.name ?? "Dispositivo sin nombre",
+                                connectedDevice!.name ??
+                                    "Dispositivo sin nombre",
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               Switch(
-                                value: isSwitched, 
+                                value: isSwitched,
                                 activeThumbColor: Colors.amber,
                                 inactiveThumbColor: Colors.white,
                                 activeTrackColor: Colors.green,
                                 inactiveTrackColor: Colors.black,
-                                onChanged:(bool value) {
+                                onChanged: (bool value) {
                                   setState(() {
                                     isSwitched = value;
                                     isTurnedOn = !isTurnedOn;
                                   });
-                                  (isTurnedOn == false)? sendData('0'):sendData('1');
-                                }, 
-                              )
+                                  (isTurnedOn == false)
+                                      ? sendData('0')
+                                      : sendData('1');
+                                },
+                              ),
                             ],
                           ),
                         ],
                       ),
                       const SizedBox(width: 300, height: 20),
                       ElevatedButton(
-                        onPressed: (){
+                        onPressed: () {
                           disconnect();
                           disconnect();
                         },
                         style: ElevatedButton.styleFrom(
                           elevation: 5,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadiusGeometry.circular(10)
+                            borderRadius: BorderRadiusGeometry.circular(10),
                           ),
                           backgroundColor: Colors.red,
                         ),
