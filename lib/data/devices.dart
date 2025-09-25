@@ -71,7 +71,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.rectangle,
-                  color: Colors.black,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(10)
                 ),
                 alignment: Alignment.center,

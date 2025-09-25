@@ -135,27 +135,31 @@ class _HomeState extends State<Home> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 40,
                         children: [
-                          Text(
-                            connectedDevice!.name ?? "Dispositivo sin nombre",
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Column(
+                            children: [
+                              Text(
+                                connectedDevice!.name ?? "Dispositivo sin nombre",
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Switch(
+                                value: isSwitched, 
+                                activeThumbColor: Colors.amber,
+                                inactiveThumbColor: Colors.white,
+                                activeTrackColor: Colors.green,
+                                inactiveTrackColor: Colors.black,
+                                onChanged:(bool value) {
+                                  setState(() {
+                                    isSwitched = value;
+                                    isTurnedOn = !isTurnedOn;
+                                  });
+                                  (isTurnedOn == false)? sendData('0'):sendData('1');
+                                }, 
+                              )
+                            ],
                           ),
-                          Switch(
-                            value: isSwitched, 
-                            activeThumbColor: Colors.amber,
-                            inactiveThumbColor: Colors.white,
-                            activeTrackColor: Colors.green,
-                            inactiveTrackColor: Colors.black,
-                            onChanged:(bool value) {
-                              setState(() {
-                                isSwitched = value;
-                                isTurnedOn = !isTurnedOn;
-                              });
-                              (isTurnedOn == false)? sendData('0'):sendData('1');
-                            }, 
-                          )
                         ],
                       ),
                       const SizedBox(width: 300, height: 20),
