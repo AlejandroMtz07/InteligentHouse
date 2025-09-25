@@ -89,7 +89,7 @@ class _LoginFormState extends State<LoginForm> {
             onPressed: () {
               Navigator.pushNamed(context, '/register');
             },
-            child: Text('Dont have an account yet?'),
+            child: Text('Dont have an account yet?',style: TextStyle(color: Colors.black),),
           ),
           SubmitButton(formKey: _formKey),
         ],
@@ -133,6 +133,7 @@ class SubmitButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         iconSize: 20,
         backgroundColor: Colors.white,
+        iconColor: Colors.black,
         padding: EdgeInsets.all(15),
         elevation: 10,
         shape: CircleBorder(),

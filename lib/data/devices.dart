@@ -64,7 +64,7 @@ class _BluetoothDevicesPageState extends State<BluetoothDevicesPage> {
         centerTitle: true,
         backgroundColor: Colors.white,
         iconTheme: IconThemeData(color: Colors.black),
-        title: const Text("Bluetooth devices",style: TextStyle(color: Colors.black),)
+        title: const Text("Bluetooth devices",style: TextStyle(color: Colors.white),)
       ),
       body: devices.isEmpty
           ? Center(

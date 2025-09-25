@@ -7,27 +7,31 @@ class Register extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 100,
-        backgroundColor: Colors.blueGrey,
+        toolbarHeight: 50,
+        backgroundColor: Colors.transparent,
+        scrolledUnderElevation: 0.0,
       ),
       body: Container(
-        decoration: BoxDecoration(color: Colors.blueGrey),
+        decoration: BoxDecoration(color: Colors.white),
         child: SingleChildScrollView(
           child: Center(
             child: Column(
               children: [
                 Title(),
-                Container(
-                  padding: EdgeInsets.all(20.0),
-                  constraints: BoxConstraints(
-                    minHeight: 500.0,
-                    maxWidth: 320.0
+                Card(
+                  elevation: 10,
+                  child: Container(
+                    padding: EdgeInsets.all(30.0),
+                    constraints: BoxConstraints(
+                      minHeight: 500.0,
+                      maxWidth: 320.0
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.white,
+                    ),
+                    child: LoginForm(),
                   ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.white,
-                  ),
-                  child: LoginForm(),
                 )
               ],
             ),
@@ -96,7 +100,7 @@ class _LoginFormState extends State<LoginForm> {
   Column inputField({required title, required message}) {
     return Column(
       children: [
-        Text(title, style: TextStyle(height: 4, fontSize: 10)),
+        Text(title, style: TextStyle(height: 3, fontSize: 15)),
         TextFormField(
           decoration: InputDecoration(
             filled: true,
@@ -125,9 +129,10 @@ class SubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.grey,
-        padding: EdgeInsets.all(15),
-        shape: BeveledRectangleBorder(
+        elevation: 10,
+        backgroundColor: Colors.white,
+        shadowColor: Colors.blue,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
       ),
@@ -150,7 +155,7 @@ class SubmitButton extends StatelessWidget {
       },
       child: Text(
         'Register',
-        style: TextStyle(color: Colors.white, letterSpacing: 5),
+        style: TextStyle(color: Colors.black, letterSpacing: 2),
       ),
     );
   }
