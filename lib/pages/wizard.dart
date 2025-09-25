@@ -14,10 +14,12 @@ class _WizardState extends State<Wizard> {
 
   @override
   Widget build(BuildContext context) {
+
+    //Wizard pages list.
     final List<Widget> pages = [
       Page(
         title: 'Welcome',
-        content: 'Welcome to the app',
+        content: 'Control your devices with this app',
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -26,7 +28,7 @@ class _WizardState extends State<Wizard> {
       ),
       Page(
         title: 'First step',
-        content: 'This is the first step',
+        content: 'Turn on the device',
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -35,9 +37,36 @@ class _WizardState extends State<Wizard> {
       ),
       Page(
         title: 'Second step',
-        content: 'This is the second step',
+        content: 'Go to "bluetooth configuration"',
+        isLastPage: false,
+        onNext: () => _pageController.nextPage(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeIn,
+        ),
+      ),
+      Page(
+        title: 'Third step ',
+        content: 'Select the device "HC-05" and pair',
+        isLastPage: false,
+        onNext: () => _pageController.nextPage(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeIn,
+        ),
+      ),
+      Page(
+        title: 'Fourth step',
+        content: 'Enter the default password 1234 or 0000',
+        isLastPage: false,
+        onNext: () => _pageController.nextPage(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeIn,
+        ),
+      ),
+      Page(
+        title: 'Last step',
+        content: 'Begin to use the device in the app',
         isLastPage: true,
-        onNext: _completeOnboarding,
+        onNext: _completeOnboarding
       ),
     ];
 
@@ -128,14 +157,30 @@ class Page extends StatelessWidget {
             const SizedBox(height: 40.0),
             isLastPage
                 ? ElevatedButton.icon(
-                    onPressed: onNext,
                     icon: const Icon(Icons.check),
-                    label: const Text("Finish"),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 10,
+                      shadowColor: Colors.blue,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(10)
+                      ),
+                      backgroundColor: Colors.amber
+                    ),
+                    onPressed: onNext,
+                    label: const Text("Finish", style: TextStyle(color: Colors.white),),
                   )
                 : ElevatedButton.icon(
+                    icon: Icon(Icons.arrow_forward),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 10,
+                      shadowColor: Colors.blue,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(10)
+                      ),
+                      backgroundColor: Colors.white
+                    ),
                     onPressed: onNext,
-                    icon: const Icon(Icons.arrow_forward),
-                    label: const Text("Next"),
+                    label: Text('Next'),
                   ),
           ],
         ),
