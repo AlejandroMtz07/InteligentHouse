@@ -7,9 +7,9 @@
 
 
     <application
-        android:label="uni_application"
+        android:label="IH"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icons">
         <activity
             android:name=".MainActivity"
             android:exported="true"
