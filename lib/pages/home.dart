@@ -19,6 +19,7 @@ class _HomeState extends State<Home> {
   bool isTurnedOn = false;
   bool isSwitched = false;
   List<String> consoleMessages = [];
+  String? deviceType;
 
   //Send data to the HC05 function
   void sendData(String data) async {
@@ -30,7 +31,7 @@ class _HomeState extends State<Home> {
         SnackBar(
           duration: Duration(milliseconds: 110),
           content: Center(
-            child: Text(" ${(data == '1') ? 'Turned on' : 'Turned off'}"),
+            child: Text(" ${(data == '1') ? 'Turned on' :(data == '0' ? 'Turned off': 'Refreshed')}"),
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -67,6 +68,7 @@ class _HomeState extends State<Home> {
           isConnecting = false;
         });
         listenData(conn);
+        sendData('I');
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -89,10 +91,16 @@ class _HomeState extends State<Home> {
   void listenData(BluetoothConnection conn) {
     conn.input
         ?.listen((Uint8List data) {
-          final message = utf8.decode(data);
-          setState(() {
-            consoleMessages.add(message.trim());
-          });
+          final message = utf8.decode(data).trim();
+          if (message == "SWITCH" || message == "SENSOR") {
+            setState(() {
+              deviceType = message;
+            });
+          } else {
+            setState(() {
+              consoleMessages.add(message.trim());
+            });
+          }
         })
         .onDone(() {
           if (mounted) {
@@ -104,10 +112,10 @@ class _HomeState extends State<Home> {
   }
 
   //Clear the log data when the device is disconnected
-  void clearData(){
+  void clearData() {
     consoleMessages = [];
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -168,31 +176,52 @@ class _HomeState extends State<Home> {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                Switch(
-                                  value: isSwitched,
-                                  activeThumbColor: Colors.amber,
-                                  inactiveThumbColor: Colors.white,
-                                  activeTrackColor: Colors.green,
-                                  inactiveTrackColor: Colors.black,
-                                  onChanged: (bool value) {
-                                    setState(() {
-                                      isSwitched = value;
-                                      isTurnedOn = !isTurnedOn;
-                                    });
-                                    (isTurnedOn == false)
-                                        ? sendData('0')
-                                        : sendData('1');
-                                  },
-                                ),
+                                const SizedBox(width: 290, height: 20),
+                                (deviceType == "SWITCH")
+                                    ? Switch(
+                                        value: isSwitched,
+                                        activeThumbColor: Colors.amber,
+                                        inactiveThumbColor: Colors.white,
+                                        activeTrackColor: Colors.green,
+                                        inactiveTrackColor: Colors.black,
+                                        onChanged: (bool value) {
+                                          setState(() {
+                                            isSwitched = value;
+                                            isTurnedOn = !isTurnedOn;
+                                          });
+                                          (isTurnedOn == false)
+                                              ? sendData('0')
+                                              : sendData('1');
+                                        },
+                                      )
+                                    :
+                                      //Graphic of data received
+                                      Column(
+                                        children: [
+                                          SizedBox(
+                                            height: 200,
+                                            width: 290,
+                                            child: DataGraphic(data: consoleMessages),
+                                          ),
+                                          ElevatedButton(
+                                            style: ElevatedButton.styleFrom(
+                                              elevation: 5,
+                                              backgroundColor: Colors.white,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadiusGeometry.circular(10)
+                                              )
+                                            ),
+                                            onPressed: ()=>sendData('2'), 
+                                            child: Text(
+                                              'Refresh',
+                                              style: TextStyle(color: Colors.black),
+                                            )
+                                          )
+                                        ],
+                                      )
                               ],
                             ),
                           ],
-                        ),
-                        //Data console
-                        SizedBox(
-                          height: 150,
-                          width: 300,
-                          child: DataGraphic(data: consoleMessages)
                         ),
                         const SizedBox(width: 300, height: 20),
                         //Disconnect button

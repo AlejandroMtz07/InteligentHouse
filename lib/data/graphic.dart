@@ -11,52 +11,50 @@ class DataGraphic extends StatefulWidget {
 }
 
 class DataGraphicState extends State<DataGraphic> {
-
-  List<FlSpot> convertData(){
+  List<FlSpot> convertData() {
     List<double> convertedList = widget.data.map(double.parse).toList();
     List<FlSpot> dots = [];
+    //Add the first dot in the graphic
+    dots.add(FlSpot(0, 0));
 
-    for(int i=0; i<widget.data.length; i++){
+    for (int i = 1; i < widget.data.length; i++) {
       dots.add(FlSpot(i.toDouble(), convertedList[i].toDouble()));
     }
     return dots;
   }
 
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: AspectRatio(
-          aspectRatio: 2.0,
-          child: Column(
-            children: [
-              Text('Lectures'),
-              Expanded(
-                child: LineChart(
-                  LineChartData(
-                    //Delete the grid help
-                    gridData: FlGridData(show: true),
-                    backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
-                    lineBarsData: [
-                      LineChartBarData(
-                        spots: (convertData().isEmpty)?[FlSpot(0, 0)]:convertData(),
-                        belowBarData: BarAreaData(
-                          show: true,
-                          color: Colors.pink.withValues(alpha: 0.4)
-                        ),
-                        isCurved: true,
-                        curveSmoothness: 0.3,
-                        dashArray: [18,6],
-                        preventCurveOverShooting: true,
-                      ),
-                    ]
+    return AspectRatio(
+      aspectRatio: 2.0,
+      child: Column(
+        children: [
+          const Text('Lectures'),
+          Expanded(
+            child: LineChart(
+              LineChartData(
+                //Delete the grid help
+                gridData: FlGridData(show: true),
+                backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
+                lineBarsData: [
+                  LineChartBarData(
+                    spots: (convertData().isEmpty)
+                        ? [FlSpot(0, 0)]
+                        : convertData(),
+                    belowBarData: BarAreaData(
+                      show: true,
+                      color: Colors.pink.withValues(alpha: 0.4),
+                    ),
+                    isCurved: true,
+                    curveSmoothness: 0.3,
+                    dashArray: [18, 6],
+                    preventCurveOverShooting: true,
                   ),
-                ),
+                ],
               ),
-            ],
-          )
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
