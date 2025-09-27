@@ -19,16 +19,12 @@ class _WizardState extends State<Wizard> {
     final List<Widget> pages = [
       Page(
         title: 'Welcome',
-        content: 'Control your devices with this app',
-        isLastPage: false,
-        onNext: () => _pageController.nextPage(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeIn,
+        content: RichText(
+          text: TextSpan(
+            text: 'to your app for bluetooth devices control',
+            style: TextStyle(color: Colors.black),
+          )
         ),
-      ),
-      Page(
-        title: 'First step',
-        content: 'Turn on the device',
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -37,7 +33,37 @@ class _WizardState extends State<Wizard> {
       ),
       Page(
         title: 'Second step',
-        content: 'Go to "bluetooth configuration"',
+        content: RichText(
+          text: TextSpan(
+            text: 'Open the ',
+            style: TextStyle(color: Colors.black),
+            children: [
+              TextSpan(text: 'Bluetooth configuration',style: TextStyle(fontWeight: FontWeight.bold)),
+              WidgetSpan(child: Icon(Icons.bluetooth))
+            ]
+          )
+        ),
+        isLastPage: false,
+        onNext: () => _pageController.nextPage(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeIn,
+        ),
+      ),
+      Page(
+        title: 'Second step',
+        content: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Turn on the device to pair ',
+            style: TextStyle(color: Colors.black),
+            children: [
+              TextSpan(
+                text: '\nusually called HC-05',
+                style: TextStyle(backgroundColor: const Color.fromARGB(255, 209, 209, 209))
+              )
+            ]
+          )
+        ),
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -46,7 +72,18 @@ class _WizardState extends State<Wizard> {
       ),
       Page(
         title: 'Third step ',
-        content: 'Select the device "HC-05" and pair',
+        content: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Select the HC-05 device, and enter the password ',
+            style: TextStyle(color: Colors.black),
+            children: [
+              TextSpan(text: '0000', style: TextStyle(fontWeight: FontWeight.bold)),
+              TextSpan(text: ' or '),
+              TextSpan(text: '1234', style: TextStyle(fontWeight: FontWeight.bold)),
+            ]
+          )
+        ),
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -55,7 +92,13 @@ class _WizardState extends State<Wizard> {
       ),
       Page(
         title: 'Fourth step',
-        content: 'Enter the default password 1234 or 0000',
+        content: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Get in the app and begin to use your new device',
+            style: TextStyle(color: Colors.black),
+          )
+        ),
         isLastPage: false,
         onNext: () => _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -63,8 +106,13 @@ class _WizardState extends State<Wizard> {
         ),
       ),
       Page(
-        title: 'Last step',
-        content: 'Begin to use the device in the app',
+        title: 'Thanks for your atention',
+        content: RichText(
+          text: TextSpan(
+            text: 'Begin to use your device',
+            style: TextStyle(color: Colors.black),
+          )
+        ),
         isLastPage: true,
         onNext: _completeOnboarding
       ),
@@ -123,7 +171,7 @@ class _WizardState extends State<Wizard> {
 
 class Page extends StatelessWidget {
   final String title;
-  final String content;
+  final RichText content;
   final bool isLastPage;
   final VoidCallback onNext;
 
@@ -149,11 +197,7 @@ class Page extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20.0),
-            Text(
-              content,
-              style: const TextStyle(fontSize: 16.0),
-              textAlign: TextAlign.center,
-            ),
+            content,
             const SizedBox(height: 40.0),
             isLastPage
                 ? ElevatedButton.icon(

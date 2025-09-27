@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uni_application/data/devices.dart';
 
 class Home extends StatefulWidget {
@@ -16,6 +18,7 @@ class _HomeState extends State<Home> {
   bool isConnecting = false;
   bool isTurnedOn = false;
   bool isSwitched = false;
+  final List<String> consoleMessages = [];
 
   // Función para enviar datos al HC-05
   void sendData(String data) async {
@@ -62,6 +65,7 @@ class _HomeState extends State<Home> {
           connection = conn;
           isConnecting = false;
         });
+        listenData(conn);
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -79,7 +83,24 @@ class _HomeState extends State<Home> {
       }
     }
   }
-  
+
+  void listenData(BluetoothConnection conn) {
+    conn.input
+        ?.listen((Uint8List data) {
+          final message = utf8.decode(data);
+          setState(() {
+            consoleMessages.add(message.trim());
+          });
+        })
+        .onDone(() {
+          if (mounted) {
+            setState(() {
+              consoleMessages.add("[Disconnected]");
+            });
+          }
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -100,7 +121,7 @@ class _HomeState extends State<Home> {
               style: ElevatedButton.styleFrom(
                 elevation: 10,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(10)
+                  borderRadius: BorderRadiusGeometry.circular(10),
                 ),
                 backgroundColor: Colors.white,
               ),
@@ -111,70 +132,103 @@ class _HomeState extends State<Home> {
               ),
             ),
             const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () async {
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.setBool('onboarding_completed', false);
+              },
+              child: const Text('Reiniciar wizard'),
+            ),
             // Mostrar card solo si hay dispositivo conectado
             if (connectedDevice != null)
-              Card(
-                elevation: 15,
-                color: Colors.white,
-                shadowColor: Colors.black,
-                margin: const EdgeInsets.all(16),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 40,
-                        children: [
-                          Column(
-                            children: [
-                              Text(
-                                connectedDevice!.name ??
-                                    "Dispositivo sin nombre",
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+              Expanded(
+                child: Card(
+                  elevation: 15,
+                  color: Colors.white,
+                  shadowColor: Colors.black,
+                  margin: const EdgeInsets.all(16),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          spacing: 40,
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  connectedDevice!.name ??
+                                      "Dispositivo sin nombre",
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              Switch(
-                                value: isSwitched,
-                                activeThumbColor: Colors.amber,
-                                inactiveThumbColor: Colors.white,
-                                activeTrackColor: Colors.green,
-                                inactiveTrackColor: Colors.black,
-                                onChanged: (bool value) {
-                                  setState(() {
-                                    isSwitched = value;
-                                    isTurnedOn = !isTurnedOn;
-                                  });
-                                  (isTurnedOn == false)
-                                      ? sendData('0')
-                                      : sendData('1');
-                                },
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 300, height: 20),
-                      ElevatedButton(
-                        onPressed: () {
-                          disconnect();
-                          disconnect();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          elevation: 5,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadiusGeometry.circular(10),
-                          ),
-                          backgroundColor: Colors.red,
+                                Switch(
+                                  value: isSwitched,
+                                  activeThumbColor: Colors.amber,
+                                  inactiveThumbColor: Colors.white,
+                                  activeTrackColor: Colors.green,
+                                  inactiveTrackColor: Colors.black,
+                                  onChanged: (bool value) {
+                                    setState(() {
+                                      isSwitched = value;
+                                      isTurnedOn = !isTurnedOn;
+                                    });
+                                    (isTurnedOn == false)
+                                        ? sendData('0')
+                                        : sendData('1');
+                                  },
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                        child: const Text(
-                          "Disconnect",
-                          style: TextStyle(color: Colors.white),
+                        const SizedBox(width: 300, height: 20),
+                        // Consola de datos recibidos
+                        Expanded(
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: ListView.builder(
+                              itemCount: consoleMessages.length,
+                              itemBuilder: (context, index) {
+                                return Text(
+                                  consoleMessages[index],
+                                  style: const TextStyle(
+                                    color: Colors.greenAccent,
+                                    fontFamily: 'monospace',
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 300, height: 20),
+                        ElevatedButton(
+                          onPressed: () {
+                            disconnect();
+                            disconnect();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadiusGeometry.circular(10),
+                            ),
+                            backgroundColor: Colors.red,
+                          ),
+                          child: const Text(
+                            "Disconnect",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
