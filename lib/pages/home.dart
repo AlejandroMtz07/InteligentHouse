@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
 import 'package:uni_application/data/devices.dart';
+import 'package:uni_application/data/graphic.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -191,26 +192,7 @@ class _HomeState extends State<Home> {
                         SizedBox(
                           height: 150,
                           width: 300,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.all(8),
-                            child: ListView.builder(
-                              itemCount: consoleMessages.length,
-                              itemBuilder: (context, index) {
-                                return Text(
-                                  textAlign: TextAlign.center,
-                                  consoleMessages[index],
-                                  style: const TextStyle(
-                                    color: Colors.green,
-                                    fontFamily: 'monospace',
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
+                          child: DataGraphic(data: consoleMessages)
                         ),
                         const SizedBox(width: 300, height: 20),
                         //Disconnect button
