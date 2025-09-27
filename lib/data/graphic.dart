@@ -13,13 +13,12 @@ class DataGraphic extends StatefulWidget {
 class DataGraphicState extends State<DataGraphic> {
 
   List<FlSpot> convertData(){
-
-    List<int> convertedList = widget.data.map(int.parse).toList();
+    List<double> convertedList = widget.data.map(double.parse).toList();
     List<FlSpot> dots = [];
+
     for(int i=0; i<widget.data.length; i++){
       dots.add(FlSpot(i.toDouble(), convertedList[i].toDouble()));
     }
-
     return dots;
   }
 
@@ -32,7 +31,7 @@ class DataGraphicState extends State<DataGraphic> {
           aspectRatio: 2.0,
           child: Column(
             children: [
-              Text('Temperature'),
+              Text('Lectures'),
               Expanded(
                 child: LineChart(
                   LineChartData(
@@ -41,13 +40,16 @@ class DataGraphicState extends State<DataGraphic> {
                     backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
                     lineBarsData: [
                       LineChartBarData(
-                        spots: convertData(),
+                        spots: (convertData().isEmpty)?[FlSpot(0, 0)]:convertData(),
                         belowBarData: BarAreaData(
                           show: true,
-                          color: Colors.pink.withValues(alpha: 0.2)
+                          color: Colors.pink.withValues(alpha: 0.4)
                         ),
-                        dashArray: [18,6]
-                      )
+                        isCurved: true,
+                        curveSmoothness: 0.3,
+                        dashArray: [18,6],
+                        preventCurveOverShooting: true,
+                      ),
                     ]
                   ),
                 ),

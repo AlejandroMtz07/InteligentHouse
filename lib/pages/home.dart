@@ -97,7 +97,7 @@ class _HomeState extends State<Home> {
         .onDone(() {
           if (mounted) {
             setState(() {
-              consoleMessages.add("[Disconnected]");
+              consoleMessages.add("0");
             });
           }
         });

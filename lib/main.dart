@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uni_application/data/devices.dart';
-import 'package:uni_application/data/graphic.dart';
 import 'package:uni_application/pages/home.dart';
 import 'package:uni_application/pages/login.dart';
 import 'package:uni_application/pages/register.dart';
