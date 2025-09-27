@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uni_application/data/devices.dart';
 
 class Home extends StatefulWidget {
@@ -18,9 +17,9 @@ class _HomeState extends State<Home> {
   bool isConnecting = false;
   bool isTurnedOn = false;
   bool isSwitched = false;
-  final List<String> consoleMessages = [];
+  List<String> consoleMessages = [];
 
-  // Función para enviar datos al HC-05
+  //Send data to the HC05 function
   void sendData(String data) async {
     if (connection != null && connection!.isConnected) {
       connection!.output.add(Uint8List.fromList(data.codeUnits));
@@ -38,16 +37,17 @@ class _HomeState extends State<Home> {
     }
   }
 
-  // Función para desconectar
+  // Disconnect function
   void disconnect() async {
     await connection?.close();
     setState(() {
       connectedDevice = null;
       connection = null;
+      clearData();
     });
   }
 
-  // Función para navegar a dispositivos y seleccionar uno
+  //Select device function
   void selectDevice() async {
     disconnect();
     disconnect();
@@ -84,6 +84,7 @@ class _HomeState extends State<Home> {
     }
   }
 
+  //Read HC05 data
   void listenData(BluetoothConnection conn) {
     conn.input
         ?.listen((Uint8List data) {
@@ -101,10 +102,16 @@ class _HomeState extends State<Home> {
         });
   }
 
+  //Clear the log data when the device is disconnected
+  void clearData(){
+    consoleMessages = [];
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0.0,
         toolbarHeight: 100,
         backgroundColor: Colors.white,
         centerTitle: true,
@@ -117,6 +124,7 @@ class _HomeState extends State<Home> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            //Select device button
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 elevation: 10,
@@ -132,16 +140,9 @@ class _HomeState extends State<Home> {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () async {
-                final prefs = await SharedPreferences.getInstance();
-                await prefs.setBool('onboarding_completed', false);
-              },
-              child: const Text('Reiniciar wizard'),
-            ),
             // Mostrar card solo si hay dispositivo conectado
             if (connectedDevice != null)
-              Expanded(
+              SizedBox(
                 child: Card(
                   elevation: 15,
                   color: Colors.white,
@@ -151,6 +152,7 @@ class _HomeState extends State<Home> {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
+                        //Devices name and switch button
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           spacing: 40,
@@ -185,11 +187,11 @@ class _HomeState extends State<Home> {
                             ),
                           ],
                         ),
-                        const SizedBox(width: 300, height: 20),
-                        // Consola de datos recibidos
-                        Expanded(
+                        //Data console
+                        SizedBox(
+                          height: 150,
+                          width: 300,
                           child: Container(
-                            width: double.infinity,
                             decoration: BoxDecoration(
                               color: Colors.black,
                               borderRadius: BorderRadius.circular(10),
@@ -199,9 +201,10 @@ class _HomeState extends State<Home> {
                               itemCount: consoleMessages.length,
                               itemBuilder: (context, index) {
                                 return Text(
+                                  textAlign: TextAlign.center,
                                   consoleMessages[index],
                                   style: const TextStyle(
-                                    color: Colors.greenAccent,
+                                    color: Colors.green,
                                     fontFamily: 'monospace',
                                   ),
                                 );
@@ -210,6 +213,7 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         const SizedBox(width: 300, height: 20),
+                        //Disconnect button
                         ElevatedButton(
                           onPressed: () {
                             disconnect();
