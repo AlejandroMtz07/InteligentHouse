@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:uni_application/auth/auth_service.dart';
 
 class Login extends StatelessWidget {
   const Login({super.key});
@@ -76,6 +78,8 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -83,25 +87,46 @@ class _LoginFormState extends State<LoginForm> {
       key: _formKey,
       child: Column(
         children: [
-          inputField(title: 'Name', message: 'Must add your name'),
-          inputField(title: 'Email', message: 'Email can\'t be empty'),
+          inputField(
+            title: 'Email',
+            message: 'Must add your name',
+            controller: _emailController,
+          ),
+          inputField(
+            title: 'Passsword',
+            message: 'Email can\'t be empty',
+            controller: _passwordController,
+          ),
           TextButton(
             onPressed: () {
               Navigator.pushNamed(context, '/register');
             },
-            child: Text('Dont have an account yet?',style: TextStyle(color: Colors.black),),
+            child: Text(
+              'Dont have an account yet?',
+              style: TextStyle(color: Colors.black),
+            ),
           ),
-          SubmitButton(formKey: _formKey),
+          SubmitButton(
+            formKey: _formKey,
+            emailController: _emailController,
+            passwordController: _passwordController,
+          ),
         ],
       ),
     );
   }
 
-  Column inputField({required title, required message}) {
+  Column inputField({
+    required title,
+    required message,
+    required TextEditingController controller,
+    bool obscure = false,
+  }) {
     return Column(
       children: [
         Text(title, style: TextStyle(height: 4, fontSize: 15)),
         TextFormField(
+          controller: controller,
           decoration: InputDecoration(
             filled: true,
             fillColor: const Color.fromARGB(255, 204, 204, 204),
@@ -111,8 +136,6 @@ class _LoginFormState extends State<LoginForm> {
             if (value?.trim() == null || value!.trim().isEmpty) {
               return message;
             }
-            //If the credentials are valid, redirect to the homepage
-            Navigator.pushReplacementNamed(context, '/home');
             return null;
           },
         ),
@@ -122,10 +145,16 @@ class _LoginFormState extends State<LoginForm> {
 }
 
 class SubmitButton extends StatelessWidget {
-  const SubmitButton({super.key, required GlobalKey<FormState> formKey})
-    : _formKey = formKey;
+  const SubmitButton({
+    super.key,
+    required GlobalKey<FormState> formKey,
+    required this.emailController,
+    required this.passwordController,
+  }) : _formKey = formKey;
 
   final GlobalKey<FormState> _formKey;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
 
   @override
   Widget build(BuildContext context) {
@@ -138,26 +167,38 @@ class SubmitButton extends StatelessWidget {
         elevation: 10,
         shape: CircleBorder(),
       ),
-      onPressed: () {
+      onPressed: () async {
         if (_formKey.currentState!.validate()) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Center(
-                child: Text(
-                  'Login success',
-                  style: TextStyle(color: Colors.white),
+          try {
+            await authService.value.signIn(
+              email: emailController.text.trim(),
+              password: passwordController.text.trim(),
+            );
+            if (context.mounted) Navigator.pushNamed(context, '/home');
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Register success'),
+                  backgroundColor: Colors.lightGreen,
                 ),
-              ),
-              padding: EdgeInsets.all(30),
-              backgroundColor: Colors.lightGreen,
-            ),
-          );
+              );
+            }
+          } on FirebaseAuthException catch (e) {
+            String message = '${e.message}';
+            if (e.code == 'user-not-found') {
+              message = 'Not user found for that email.';
+            } else if (e.code == 'wrong-password') {
+              message = 'Wrong password for that user.';
+            }
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(message), backgroundColor: Colors.red),
+              );
+            }
+          }
         }
       },
-      child: Icon(
-        Icons.arrow_forward,
-        fontWeight: FontWeight.bold,
-      ),
+      child: Icon(Icons.arrow_forward, fontWeight: FontWeight.bold),
     );
   }
 }
