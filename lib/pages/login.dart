@@ -174,7 +174,7 @@ class SubmitButton extends StatelessWidget {
               email: emailController.text.trim(),
               password: passwordController.text.trim(),
             );
-            if (context.mounted) Navigator.pushNamed(context, '/home');
+            if (context.mounted) Navigator.pushReplacementNamed(context, '/home');
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
