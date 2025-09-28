@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:uni_application/auth/auth_service.dart';
 
 class Register extends StatelessWidget {
   const Register({super.key});
@@ -30,7 +32,7 @@ class Register extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       color: Colors.white,
                     ),
-                    child: LoginForm(),
+                    child: RegisterForm(),
                   ),
                 )
               ],
@@ -50,7 +52,7 @@ class Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50,
+      height: 90,
       width: 320,
       alignment: AlignmentGeometry.center,
       margin: EdgeInsets.all(20),
@@ -69,39 +71,48 @@ class Title extends StatelessWidget {
     );
   }
 }
-class LoginForm extends StatefulWidget {
-  const LoginForm({super.key});
+class RegisterForm extends StatefulWidget {
+  const RegisterForm({super.key});
 
   @override
-  State<LoginForm> createState() => _LoginFormState();
+  State<RegisterForm> createState() => _RegisterFormState();
 }
 
-class _LoginFormState extends State<LoginForm> {
+class _RegisterFormState extends State<RegisterForm> {
   final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      child: Column(
-        spacing: 5,
-        children: [
-          inputField(title: 'Name', message: 'Must add your name'),
-          inputField(title: 'Lastname', message: 'Must add your lastname'),
-          inputField(title: 'Email', message: 'Email can\'t be empty'),
-          inputField(title: 'Password', message: 'Password can\'t be empty'),
-          Text(''),
-          SubmitButton(formKey: _formKey),
-        ],
-      ),
+        child: Center(
+          child: Column(
+            spacing: 5,
+            children: [
+              inputField(title: 'Email', message: 'Email can\'t be empty', controller: _emailController),
+              inputField(title: 'Password', message: 'Password can\'t be empty',controller: _passwordController),
+              Text(''),
+              SubmitButton(formKey: _formKey,emailController: _emailController, passwordController: _passwordController,),
+            ],
+          ),
+        ),
     );
   }
 
-  Column inputField({required title, required message}) {
+  Column inputField({
+      required title, 
+      required message,
+      required TextEditingController controller,
+      bool obscure = false,
+    }) {
     return Column(
       children: [
         Text(title, style: TextStyle(height: 3, fontSize: 15)),
         TextFormField(
+          controller: controller,
+          obscureText: obscure,
           decoration: InputDecoration(
             filled: true,
             fillColor: const Color.fromARGB(255, 199, 199, 199),
@@ -120,10 +131,17 @@ class _LoginFormState extends State<LoginForm> {
 }
 
 class SubmitButton extends StatelessWidget {
-  const SubmitButton({super.key, required GlobalKey<FormState> formKey})
+  const SubmitButton({
+      super.key, 
+      required GlobalKey<FormState> formKey,
+      required this.emailController,
+      required this.passwordController,
+    })
     : _formKey = formKey;
 
   final GlobalKey<FormState> _formKey;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
 
   @override
   Widget build(BuildContext context) {
@@ -136,21 +154,33 @@ class SubmitButton extends StatelessWidget {
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
       ),
-      onPressed: () {
+      onPressed: () async {
         if (_formKey.currentState!.validate()) {
-          Navigator.pushNamed(context, '/login');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Center(
-                child: Text(
-                  'Register success',
-                  style: TextStyle(color: Colors.white),
-                ),
+          try {
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+              email: emailController.text.trim(),
+              password: passwordController.text.trim(),
+            );
+
+            Navigator.pushNamed(context, '/login');
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Register success'),
+                backgroundColor: Colors.lightGreen,
               ),
-              padding: EdgeInsets.all(30),
-              backgroundColor: Colors.lightGreen,
-            ),
-          );
+            );
+          } on FirebaseAuthException catch (e) {
+            String message = 'Error: ${e.message}';
+            if (e.code == 'email-already-in-use') {
+              message = 'Este correo ya está registrado.';
+            } else if (e.code == 'weak-password') {
+              message = 'La contraseña es demasiado débil.';
+            }
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(message), backgroundColor: Colors.red),
+            );
+          }
         }
       },
       child: Text(
