@@ -18,6 +18,7 @@ class _HomeState extends State<Home> {
   bool isConnecting = false;
   bool isTurnedOn = false;
   bool isSwitched = false;
+  bool isEnabled = true;
   List<String> consoleMessages = [];
   String? deviceType;
 
@@ -31,7 +32,9 @@ class _HomeState extends State<Home> {
         SnackBar(
           duration: Duration(milliseconds: 110),
           content: Center(
-            child: Text(" ${(data == '1') ? 'Turned on' :(data == '0' ? 'Turned off': 'Refreshed')}"),
+            child: Text(
+              " ${(data == '1') ? 'Turned on' : (data == '0' ? 'Turned off' : 'Refreshed')}",
+            ),
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -114,6 +117,22 @@ class _HomeState extends State<Home> {
   //Clear the log data when the device is disconnected
   void clearData() {
     consoleMessages = [];
+  }
+
+  //Method that disable the button when its pressed
+  void handleClick() {
+    sendData('2');
+    setState(() {
+      isEnabled = false;
+    });
+    Future.delayed(
+      Duration(milliseconds: 1500),
+      () => {
+        setState(() {
+          isEnabled = true;
+        }),
+      },
+    );
   }
 
   @override
@@ -201,24 +220,31 @@ class _HomeState extends State<Home> {
                                           SizedBox(
                                             height: 200,
                                             width: 290,
-                                            child: DataGraphic(data: consoleMessages),
+                                            child: DataGraphic(
+                                              data: consoleMessages,
+                                            ),
                                           ),
                                           ElevatedButton(
                                             style: ElevatedButton.styleFrom(
                                               elevation: 5,
-                                              backgroundColor: Colors.white,
+                                              backgroundColor: (isEnabled)?Colors.white : Colors.grey,
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadiusGeometry.circular(10)
-                                              )
+                                                borderRadius:
+                                                    BorderRadiusGeometry.circular(
+                                                      10,
+                                                    ),
+                                              ),
                                             ),
-                                            onPressed: ()=>sendData('2'), 
+                                            onPressed: () => isEnabled ? handleClick() : null,
                                             child: Text(
                                               'Refresh',
-                                              style: TextStyle(color: Colors.black),
-                                            )
-                                          )
+                                              style: TextStyle(
+                                                color: (isEnabled)?Colors.black : Colors.white,
+                                              ),
+                                            ),
+                                          ),
                                         ],
-                                      )
+                                      ),
                               ],
                             ),
                           ],
